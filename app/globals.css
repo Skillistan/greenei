@@ -1,0 +1,415 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FBFDFA;
+  --foreground: #0C2416;
+  --card: #FFFFFF;
+  --card-foreground: #0C2416;
+  --popover: #FFFFFF;
+  --popover-foreground: #0C2416;
+  --primary: #14532D;
+  --primary-foreground: #FBFDFA;
+  --secondary: #EEF5EE;
+  --secondary-foreground: #14532D;
+  --muted: #EEF5EE;
+  --muted-foreground: #4E6B58;
+  --accent: #4C9F38;
+  --accent-foreground: #FBFDFA;
+  --teal: #1B7FA6;
+  --teal-foreground: #FBFDFA;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #DCE8DD;
+  --input: #EEF5EE;
+  --ring: #14532D;
+  --chart-1: #14532D;
+  --chart-2: #4C9F38;
+  --chart-3: #1B7FA6;
+  --chart-4: #86BC7A;
+  --chart-5: #C6DFC2;
+  --radius: 1rem;
+  --sidebar: #0C2416;
+  --sidebar-foreground: #FBFDFA;
+  --sidebar-primary: #FBFDFA;
+  --sidebar-primary-foreground: #0C2416;
+  --sidebar-accent: #14532D;
+  --sidebar-accent-foreground: #FBFDFA;
+  --sidebar-border: #14532D;
+  --sidebar-ring: #FBFDFA;
+}
+
+.dark {
+  --background: #081810;
+  --foreground: #EDF6EE;
+  --card: #0C2416;
+  --card-foreground: #EDF6EE;
+  --popover: #0C2416;
+  --popover-foreground: #EDF6EE;
+  --primary: #6FBF5A;
+  --primary-foreground: #081810;
+  --secondary: #10301D;
+  --secondary-foreground: #EDF6EE;
+  --muted: #10301D;
+  --muted-foreground: #9CB8A4;
+  --accent: #4C9F38;
+  --accent-foreground: #081810;
+  --teal: #3AA5CC;
+  --teal-foreground: #081810;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #1B3D27;
+  --input: #10301D;
+  --ring: #6FBF5A;
+  --chart-1: #6FBF5A;
+  --chart-2: #4C9F38;
+  --chart-3: #3AA5CC;
+  --chart-4: #86BC7A;
+  --chart-5: #2C5B3B;
+  --sidebar: #0C2416;
+  --sidebar-foreground: #EDF6EE;
+  --sidebar-primary: #EDF6EE;
+  --sidebar-primary-foreground: #0C2416;
+  --sidebar-accent: #14532D;
+  --sidebar-accent-foreground: #EDF6EE;
+  --sidebar-border: #14532D;
+  --sidebar-ring: #EDF6EE;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'PP Editorial New', 'Times New Roman', serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-teal: var(--teal);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: #14532D transparent;
+    overflow-x: clip;
+  }
+
+  /* Every interactive element gets a pointer + smooth feel */
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  label[for],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  a,
+  button {
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  a:active,
+  button:active {
+    transform: scale(0.97);
+  }
+
+  /* Custom text selection - GreenEI brand */
+  ::selection {
+    background-color: #14532D;
+    color: #FBFDFA;
+  }
+  ::-moz-selection {
+    background-color: #14532D;
+    color: #FBFDFA;
+  }
+
+  /* Custom scrollbar - leaf-to-water gradient */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EEF5EE;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #4C9F38 0%, #14532D 55%, #1B7FA6 100%);
+    border-radius: 999px;
+    border: 2px solid #EEF5EE;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #5DB847 0%, #1B6B3A 55%, #2196C4 100%);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-reveal-up {
+  animation: reveal-up 0.8s ease-out forwards;
+}
+
+.animate-reveal-left {
+  animation: reveal-left 0.8s ease-out forwards;
+}
+
+.animate-reveal-right {
+  animation: reveal-right 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.6s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-500 { animation-delay: 500ms; }
+.animation-delay-600 { animation-delay: 600ms; }
+
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: -100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  animation: grain 8s steps(10) infinite;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+
+.clip-diagonal-reverse {
+  clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Fade in animation for images */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s ease-out forwards;
+}
+
+/* Fingerprint-inspired concentric ring pattern (echoes the GreenEI mark) */
+.pattern-rings {
+  background-image: repeating-radial-gradient(
+    circle at 85% 15%,
+    transparent 0px,
+    transparent 14px,
+    currentColor 14px,
+    currentColor 15px
+  );
+}
+
+/* Fine leaf-vein diagonal pattern */
+.pattern-veins {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 10px,
+    currentColor 10px,
+    currentColor 11px
+  );
+}
+
+/* Marquee band */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Animated underline for text links */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Pulsing fingerprint rings */
+@keyframes ring-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-ring-pulse {
+  animation: ring-pulse 3.5s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ring-pulse {
+    animation: none;
+    opacity: 0.2;
+  }
+}
