@@ -2,12 +2,28 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { Mail, MapPin } from "lucide-react";
 
 const siteLinks = [
   { label: "Programs", href: "#programs" },
   { label: "Impact", href: "#impact" },
   { label: "Gallery", href: "#gallery" },
   { label: "Get Involved", href: "#get-involved" },
+];
+
+const contactInfo = [
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "Bahria Town Phase 4, Rawalpindi, Pakistan",
+    href: "https://maps.google.com/?q=Bahria+Town+Phase+4+Rawalpindi+Pakistan",
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "contact@greenei.org",
+    href: "mailto:contact@greenei.org",
+  },
 ];
 
 const socialLinks = [
@@ -50,18 +66,50 @@ export function FooterSection() {
             </p>
           </div>
 
-          {/* Site links */}
-          <nav aria-label="Footer" className="flex flex-col gap-3">
-            {siteLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="link-underline w-fit text-sm text-muted-foreground hover:text-foreground"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="flex flex-col gap-10 sm:flex-row sm:gap-16">
+            {/* Site links */}
+            <nav aria-label="Footer" className="flex flex-col gap-3">
+              <p className="text-xs font-medium uppercase tracking-widest text-foreground">
+                Explore
+              </p>
+              {siteLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="link-underline w-fit text-sm text-muted-foreground hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+
+            {/* Contact info */}
+            <div className="flex flex-col gap-3">
+              <p className="text-xs font-medium uppercase tracking-widest text-foreground">
+                Contact
+              </p>
+              {contactInfo.map((item) => {
+                const Icon = item.icon;
+                const isExternal = item.href.startsWith("http");
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    className="group flex items-start gap-2.5 text-sm text-muted-foreground hover:text-foreground"
+                  >
+                    <Icon
+                      size={16}
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-primary transition-transform duration-200 group-hover:scale-110"
+                    />
+                    <span className="link-underline">{item.value}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 

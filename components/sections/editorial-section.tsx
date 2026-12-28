@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { label: "Trees planted", value: 120000, display: "120K+", suffix: "K+", divisor: 1000 },
+  { label: "Trees planted", value: 3000, display: "3,000", suffix: "", divisor: 1 },
   { label: "Youth empowered", value: 8500, display: "8,500", suffix: "", divisor: 1 },
   { label: "Communities reached", value: 240, display: "240", suffix: "", divisor: 1 },
   { label: "Coastline restored", value: 36, display: "36 km", suffix: " km", divisor: 1 },
